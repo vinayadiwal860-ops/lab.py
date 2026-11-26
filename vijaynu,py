@@ -1,0 +1,74 @@
+
+# Day 35 - Student Management System
+
+students = {}
+
+while True:
+    print("\n===== STUDENT MANAGEMENT SYSTEM =====")
+    print("1. Add Student")
+    print("2. View All Students")
+    print("3. Search Student")
+    print("4. Delete Student")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        roll = input("Enter roll number: ")
+        name = input("Enter student name: ")
+        marks = input("Enter marks: ")
+
+        if roll in students:
+            print("Roll number already exists!")
+        else:
+            try:
+                marks = float(marks)
+
+                if 0 <= marks <= 100:
+                    students[roll] = {
+                        "name": name,
+                        "marks": marks
+                    }
+                    print("Student added successfully!")
+                else:
+                    print("Marks must be between 0 and 100.")
+
+            except ValueError:
+                print("Please enter valid marks.")
+
+    elif choice == "2":
+        print("\n===== STUDENT RECORDS =====")
+
+        if not students:
+            print("No student records found.")
+        else:
+            for roll, details in students.items():
+                print("Roll No:", roll)
+                print("Name:", details["name"])
+                print("Marks:", details["marks"])
+                print("----------------------")
+
+    elif choice == "3":
+        roll = input("Enter roll number to search: ")
+
+        if roll in students:
+            print("Student Name:", students[roll]["name"])
+            print("Marks:", students[roll]["marks"])
+        else:
+            print("Student not found!")
+
+    elif choice == "4":
+        roll = input("Enter roll number to delete: ")
+
+        if roll in students:
+            del students[roll]
+            print("Student deleted successfully!")
+        else:
+            print("Student not found!")
+
+    elif choice == "5":
+        print("Thank you for using the system!")
+        break
+
+    else:
+        print("Invalid choice!")
